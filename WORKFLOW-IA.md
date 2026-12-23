@@ -46,7 +46,7 @@
 - **Un lot** : nouvelle conversation, modèle annoncé (**Hydrogen Low / Medium**), colle le prompt.
 - **Plusieurs lots**, au choix :
   1. **Modèle Orchestrator** : un modèle qui planifie (Neon / Carbon) associé à un exécutant rapide (Hydrogen). C'est le « gros modèle → petit modèle » natif d'Antigravity.
-  2. **Skill `swarm`** *(aperçu, gourmand en quota)* : à demander explicitement, **en nommant le modèle de chaque worker** (sinon ils prennent celui de la conversation) ; lots séquentiels s'ils touchent les mêmes fichiers.
+  2. **`/swarm`** *(aperçu, gourmand en quota)* : c'est toi qui le tapes (l'agent ne peut pas le lancer seul), suivi des lots **avec le modèle de chacun** (sinon tous les workers prennent le modèle de la conversation) ; lots séquentiels s'ils touchent les mêmes fichiers.
   3. **1 conversation par lot**, dans l'ordre du tableau récapitulatif, avec le modèle indiqué.
 - Le dernier lot (ou une conversation dédiée) fait release + prod (§4).
 

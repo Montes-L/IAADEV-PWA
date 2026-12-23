@@ -7,7 +7,7 @@
 ## 1. Modes & outils
 - **Exécution (défaut)** : 1 seul agent, aucun sous-agent. Ne relire ni `AGENTS.md`, ni `ARCHITECTURE.md`, `PRD.md`, `docs/`. Lire un skill seulement si la zone touchée l'exige : `src/web/` → `mobile-first-pwa` ; IA → `ia-hitl` ; auth, uploads, en-têtes, CI → `securite` ; config, DB, stockage, démarrage → `cloud-run` (+ les skills de l'appli, §7).
 - **Conception (sur demande explicite)** : skill `prompt-conception` — challenge d'abord (Claude Code : outil AskUserQuestion ; Antigravity : `/grill-me` intégré), lecture des seuls fichiers impactés + `wc -l`, aucune modification, puis prompt(s) d'exécution avec **le plus petit modèle possible par lot** (`haiku` / Gemini Hydrogen Low ; sinon raison en 1 ligne).
-- **Orchestration (plusieurs lots)** : 1 agent par lot, dans l'ordre, au modèle annoncé — Claude Code : sous-agent séquentiel (`model` du lot) ; Antigravity : modèle *Orchestrator*, ou skill `swarm` en nommant le modèle de chaque worker, ou 1 conversation par lot. Après chaque lot, l'orchestrateur relit le diff, relance `check` et commite. Le « 1 seul agent » s'applique à l'agent qui exécute un lot.
+- **Orchestration (plusieurs lots)** : 1 agent par lot, dans l'ordre, au modèle annoncé — Claude Code : sous-agent séquentiel (`model` du lot) ; Antigravity : modèle *Orchestrator*, ou `/swarm` (lancé par l'utilisateur avec les lots et le modèle de chacun), ou 1 conversation par lot. Après chaque lot, l'orchestrateur relit le diff, relance `check` et commite. Le « 1 seul agent » s'applique à l'agent qui exécute un lot.
 - **Relais** : `CLAUDE.md` → `AGENTS.md` et `.claude/skills` → `../.agent/skills` (symlinks) ; état du travail = Git ; prod = `.ops.local.md`.
 
 ## 2. Architecture & frontières

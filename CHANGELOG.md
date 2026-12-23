@@ -5,6 +5,11 @@ Un manque découvert en développant une appli se note ici, sous `[Unreleased]`.
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-23
+
+### Corrigé
+- Antigravity : `/swarm` ne peut être lancé que par l'utilisateur, et ses workers prennent le modèle de la conversation sauf si l'utilisateur nomme celui de chaque lot (bloc commun, `prompt-conception`, `WORKFLOW-IA`).
+
 ## [0.1.0] — 2026-12-23
 
 ### Ajouté

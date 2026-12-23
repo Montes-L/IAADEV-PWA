@@ -19,7 +19,7 @@ description: "Mode Conception (gros modèle) : challenge l'utilisateur par des q
 6. **Modèle de chaque lot** (toujours annoncé) : le **plus petit** par défaut — Claude Code `haiku` / Antigravity **Gemini Hydrogen (Low)**. `sonnet` / **Hydrogen (Medium)** seulement si logique serveur subtile, migration de données, IA, sécurité ou > 6 fichiers ; `opus` / **Neon (High)** exceptionnel (refacto transverse). Raison en 1 ligne dès que ce n'est pas le plus petit.
 7. **Découper** : 1 lot = ~6–8 fichiers max. Plusieurs lots → tableau en tête : `Lot | Ordre | Modèle Claude Code | Modèle Antigravity | Raison` (ordre = dépendances de fichiers partagés).
 8. **Ne modifier aucun fichier du dépôt.**
-9. Sortir le(s) prompt(s) au format ci-dessous, puis **demander la suite** (question à options) : « Je lance l'orchestration » (1 agent par lot au modèle annoncé, `AGENTS.md` §1) ou « Je te donne les prompts » (1 nouvelle conversation par lot).
+9. Sortir le(s) prompt(s) au format ci-dessous, puis **demander la suite** (question à options) : « Je lance l'orchestration » (1 agent par lot au modèle annoncé, `AGENTS.md` §1 ; dans Antigravity : modèle Orchestrator, ou `/swarm` que l'utilisateur tape avec le tableau des lots) ou « Je te donne les prompts » (1 nouvelle conversation par lot).
 
 ## Format du prompt d'exécution
 
