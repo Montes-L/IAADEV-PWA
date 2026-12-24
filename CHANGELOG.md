@@ -5,6 +5,11 @@ Un manque découvert en développant une appli se note ici, sous `[Unreleased]`.
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-12-24
+
+### Modifié
+- Release : l'utilisateur est le seul auteur des commits, tags et PR ; aucune IA en auteur ni en co-auteur (`Co-Authored-By`, « Generated with … »).
+
 ## [0.1.1] — 2026-12-23
 
 ### Corrigé

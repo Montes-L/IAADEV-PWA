@@ -41,6 +41,6 @@
 - **CHANGELOG** (agent de développement, avant la validation finale) : `### Ajouté` / `### Modifié` / `### Corrigé`, une phrase orientée utilisateur par puce ; dispensés : refactor, tests, doc interne. Jamais de section de version hors release (§6).
 
 ## 6. Terminé & release
-- **Terminé** = tests + `check` (+ `build`) verts, doc à jour (§5), commit Conventional Commits. Puis, **sauf mention contraire de l'utilisateur**, l'orchestrateur (ou l'agent si lot unique) enchaîne release + push + déploiement (§8) sans attendre de nouvelle demande.
+- **Terminé** = tests + `check` (+ `build`) verts, doc à jour (§5), commit Conventional Commits. **Auteur des commits, tags et PR = l'utilisateur seul** (sa config Git) : aucune IA en auteur ni en co-auteur (`Co-Authored-By`, « Generated with … »). Puis, **sauf mention contraire de l'utilisateur**, l'orchestrateur (ou l'agent si lot unique) enchaîne release + push + déploiement (§8) sans attendre de nouvelle demande.
 - **Release** : vérifier que `[Unreleased]` couvre tous les `feat`/`fix` depuis le dernier tag (`git log vX.Y.Z..HEAD --oneline`) ; version SemVer dans les **fichiers de release** : `package.json`, `README.md` (`**Version :**`), `docker-compose.prod.yml` (`…_VERSION:-X.Y.Z`), `CHANGELOG.md` (`## [X.Y.Z] — AAAA-MM-JJ` sous `## [Unreleased]`) → `pnpm docs:check` → commit `chore(release): vX.Y.Z` → `git tag -a vX.Y.Z -m "Release vX.Y.Z"` → `git push origin main vX.Y.Z` → attendre la CI verte.
 - **Images** : un push sur `main` publie `:main` et `:sha-*` ; seul un tag `vX.Y.Z` publie `:X.Y.Z` et `:latest`.
