@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Standard IA — vérifie que la doc ne contredit pas le code. Lancé par `pnpm docs:check`,
 // donc par `pnpm check` et la CI. Sans dépendance ; un contrôle est sauté si son fichier manque.
-// Fichier du standard : le modifier dans ~/travaux/standard-ia/scripts/, puis relancer sync.mjs.
+// Fichier du standard IA : le modifier dans le repo du standard, puis relancer sync.mjs.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 

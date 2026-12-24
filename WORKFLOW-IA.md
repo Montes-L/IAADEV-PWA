@@ -1,6 +1,6 @@
 # Pense-bête — Développer avec l'IA (Claude Code & Antigravity)
 
-> Fichier du **standard IA** (copié par `sync.mjs` : le modifier dans `~/travaux/standard-ia`).
+> Fichier du **standard IA** (copié par `sync.mjs` : le modifier dans le repo du standard, pas dans l'appli).
 > **Principe :** 100 % sans état — tu peux supprimer toutes tes conversations à tout moment. La mémoire du projet vit dans Git (`AGENTS.md`, `.agent/skills/`, `ARCHITECTURE.md`, `PRD.md`, `CHANGELOG.md`) ; les accès prod dans `.ops.local.md` (non versionné).
 
 ---
@@ -100,6 +100,6 @@
 
 ## 8. Mettre à jour le standard
 
-- Le standard vit dans `~/travaux/standard-ia` ; son `CHANGELOG.md` dit ce qui a changé.
-- Dans une appli : `node ~/travaux/standard-ia/sync.mjs` à la racine, relire le diff, `pnpm check`, commit `chore(standard): standard IA vX.Y.Z`.
-- Un manque du standard découvert en route : le noter dans `~/travaux/standard-ia/CHANGELOG.md` (`[Unreleased]`), pas seulement dans l'appli.
+- Le standard vit dans son propre repo, cloné dans `<standard>` (`git pull` pour le mettre à jour) ; son `CHANGELOG.md` dit ce qui a changé.
+- Dans une appli : `node <standard>/sync.mjs` à la racine, relire le diff, `pnpm check`, commit `chore(standard): standard IA vX.Y.Z`.
+- Un manque du standard découvert en route : le noter dans `<standard>/CHANGELOG.md` (`[Unreleased]`), pas seulement dans l'appli.

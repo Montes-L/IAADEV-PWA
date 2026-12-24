@@ -1,8 +1,27 @@
 # Standard IA
 
-Règles, skills et outils communs à toutes mes applis développées avec l'IA (Claude Code & Antigravity) : **KISS**, challenge avant de coder, petits modèles pour exécuter, tests + `check`, CHANGELOG, commit à chaque fin de dev, release SemVer, socle de sécurité, PWA prête pour les stores, conteneur prêt pour Cloud Run + Postgres.
+Règles, skills et outils communs pour développer des applis avec l'IA (Claude Code & Antigravity) : **KISS**, challenge avant de coder, petits modèles pour exécuter, tests + `check`, CHANGELOG, commit à chaque fin de dev, release SemVer, socle de sécurité, PWA prête pour les stores, conteneur prêt pour Cloud Run + Postgres.
 
 Version : voir [CHANGELOG.md](./CHANGELOG.md). Socle attendu de toute appli : [AGENTS.base.md](./AGENTS.base.md) §3.
+
+## Périmètre
+
+| Partie | S'applique à |
+| :--- | :--- |
+| `AGENTS.base.md` §0, §1, §5, §6 · skill `prompt-conception` · `WORKFLOW-IA.md` | **Tout projet** piloté avec Claude Code ou Antigravity : principes (KISS, source unique, tout dans Git), modes Conception / Exécution / Orchestration, doc à jour, CHANGELOG, release SemVer |
+| `AGENTS.base.md` §2–4 · skills `mobile-first-pwa`, `securite`, `cloud-run`, `ia-hitl` · `check-docs.mjs` · `sync.mjs` | **Une stack précise** : appli web multi-utilisateur en TypeScript (Node + React/Tailwind, Drizzle, Zod), PWA, conteneur Cloud Run, Postgres, pnpm |
+
+Pour un autre type de projet (CLI, librairie, Python, app native, jeu…), seule la première ligne convient telle quelle.
+
+## Installation
+
+Cloner ce repo une fois, où tu veux ; dans la suite, `<standard>` désigne ce dossier.
+
+```bash
+git clone https://github.com/Montes-L/IAADEV-PWA.git <standard>
+```
+
+Prérequis : Node.js ≥ 20 et pnpm dans l'appli.
 
 ## Contenu
 
@@ -19,8 +38,8 @@ Reste propre à chaque appli : `AGENTS.md` §7–8, les skills `app-*` (et tout 
 ## Mettre une appli au standard (ou à jour)
 
 ```bash
-cd ~/travaux/<appli>
-node ~/travaux/standard-ia/sync.mjs
+cd <appli>
+node <standard>/sync.mjs
 git diff            # relire
 pnpm check          # puis commit « chore(standard): standard IA vX.Y.Z »
 ```
@@ -29,12 +48,12 @@ pnpm check          # puis commit « chore(standard): standard IA vX.Y.Z »
 
 ## Nouvelle appli
 
-1. Partir du template de code (à extraire de ChantierFlow) ; en attendant : `git init`, puis `sync.mjs`.
+1. `git init`, puis `node <standard>/sync.mjs` (un template de code est prévu).
 2. Remplir `AGENTS.md` §7–8, `PRD.md`, et `.ops.local.md` (copie de `.ops.example.md`).
 3. Première conception : `/prompt-conception` (Claude Code, opus) ou Antigravity (Neon / Orchestrator).
 
 ## Faire évoluer le standard
 
-1. Modifier ici et noter le changement sous `## [Unreleased]` du `CHANGELOG.md`.
+1. `git pull` dans `<standard>` pour récupérer la dernière version ; pour le faire évoluer, modifier ici et noter le changement sous `## [Unreleased]` du `CHANGELOG.md`.
 2. Release : section `## [X.Y.Z] — AAAA-MM-JJ`, commit `chore(release): vX.Y.Z`, tag `vX.Y.Z`.
 3. Relancer `sync.mjs` dans chaque appli. Skill renommé ou supprimé : supprimer l'ancien dossier à la main dans chaque appli (le CHANGELOG le signale).

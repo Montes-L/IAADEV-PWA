@@ -5,6 +5,12 @@ Un manque découvert en développant une appli se note ici, sous `[Unreleased]`.
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-12-24
+
+### Modifié
+- Standard rendu agnostique : plus aucune appli ni chemin local cité ; installation par `git clone` dans un dossier au choix (`<standard>`).
+- README : section « Périmètre » (ce qui vaut pour tout projet, ce qui suppose la stack web TypeScript + PWA + Cloud Run + Postgres).
+
 ## [0.1.2] — 2026-12-24
 
 ### Modifié

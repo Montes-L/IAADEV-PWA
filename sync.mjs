@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Standard IA — installe ou met à jour le standard dans l'appli du dossier courant.
-// Usage, à la racine de l'appli : node ~/travaux/standard-ia/sync.mjs
+// Usage, à la racine de l'appli : node <dossier du standard>/sync.mjs
 // Rejouable : un 2e lancement ne change rien. Sans dépendance. Ne touche ni au code ni à la CI.
 import {
   existsSync,
@@ -62,7 +62,7 @@ function appName() {
 // Bloc commun d'AGENTS.md, entre marqueurs ; la section de l'appli (§7–8) n'est jamais touchée.
 function syncAgents(version) {
   const block = [
-    `<!-- standard-ia:start v${version} — bloc commun : le modifier dans ~/travaux/standard-ia puis relancer sync.mjs -->`,
+    `<!-- standard-ia:start v${version} — bloc commun : le modifier dans le repo du standard IA, puis relancer sync.mjs -->`,
     packFile('AGENTS.base.md').trim(),
     END,
   ].join('\n');
